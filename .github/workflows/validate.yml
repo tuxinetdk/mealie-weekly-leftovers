@@ -25,6 +25,7 @@ jobs:
           bash -n scripts/upgrade.sh
           bash -n scripts/mealie-update-guard.sh
           python3 scripts/validate-locales.py
+          python3 -m unittest discover -s tests
 
   compatibility:
     runs-on: ubuntu-latest
@@ -37,6 +38,7 @@ jobs:
           - v3.29.0
           - v3.30.0
           - v3.31.0
+          - v3.32.0
     steps:
       - uses: actions/checkout@v7
 
@@ -62,6 +64,14 @@ jobs:
             --config config/default.json \
             --locales locales \
             --apply
+
+      - name: Verify the planner patch is idempotent
+        if: matrix.mealie == 'v3.31.0' || matrix.mealie == 'v3.32.0'
+        run: |
+          version="${{ matrix.mealie }}"
+          root="/tmp/mealie-${version#v}"
+          python3 patch/apply_patch.py --root "$root" --apply | tee /tmp/rester7-second-apply.log
+          grep -Fx 'Patch is already applied; no changes required.' /tmp/rester7-second-apply.log
 
       - name: Verify Rester7 locales for every upstream language
         run: |

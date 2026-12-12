@@ -39,6 +39,7 @@ jobs:
           - v3.30.0
           - v3.31.0
           - v3.32.0
+          - v3.33.0
     steps:
       - uses: actions/checkout@v7
 
@@ -66,7 +67,7 @@ jobs:
             --apply
 
       - name: Verify the planner patch is idempotent
-        if: matrix.mealie == 'v3.31.0' || matrix.mealie == 'v3.32.0'
+        if: matrix.mealie == 'v3.31.0' || matrix.mealie == 'v3.32.0' || matrix.mealie == 'v3.33.0'
         run: |
           version="${{ matrix.mealie }}"
           root="/tmp/mealie-${version#v}"

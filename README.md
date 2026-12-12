@@ -151,6 +151,7 @@ Rester7 v1.3.2 supports:
 - Mealie v3.30.0 (pnpm)
 - Mealie v3.31.0 (pnpm)
 - Mealie v3.32.0 (pnpm)
+- Mealie v3.33.0 (pnpm), tested using the published Rester7 v1.3.2 archive
 
 ### Mealie v3.32.0
 

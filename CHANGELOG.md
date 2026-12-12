@@ -1,12 +1,12 @@
 # Changelog
 
-## 1.3.2 RC1 - Rester7 / Mealie v3.32.0
+## 1.3.2 - Rester7 / Mealie v3.32.0
 
 - Support Mealie v3.32.0's ordered day sections and keep leftovers out of day and week shopping-list additions.
 - Keep support for earlier Mealie releases and retain the existing leftover data format and translations.
 - Make repeated application of the v3.31/v3.32 patch leave the source unchanged.
 - Add v3.32.0 to the compatibility matrix and cover the layout anchors with regression tests.
-- Build the candidate with the Node and pnpm versions pinned by upstream.
+- Validate the candidate with upstream's pinned Node and pnpm toolchain, PostgreSQL 17 and browser tests.
 
 ## 1.3.1 - Rester7 / Mealie v3.31.0
 

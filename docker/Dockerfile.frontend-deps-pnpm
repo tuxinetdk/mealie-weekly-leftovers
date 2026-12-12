@@ -3,7 +3,8 @@
 ARG NODE_IMAGE
 FROM ${NODE_IMAGE}
 
-RUN npm install --global pnpm@12.18.0
+ARG PNPM_VERSION=12.18.0
+RUN npm install --global "pnpm@${PNPM_VERSION}"
 
 WORKDIR /frontend
 

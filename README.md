@@ -35,7 +35,7 @@ The project automatically creates the special recipe (`Rester fra Ugen` by defau
 
 ## Shopping lists
 
-Weekly Leftovers entries are explicitly excluded from Meal Planner's **Add all to shopping list** flow. The source recipes remain untouched.
+The Meal Planner excludes leftover entries from both day and whole-plan shopping-list additions. Ordinary entries for the source recipes remain eligible.
 
 ## Languages
 
@@ -86,7 +86,7 @@ The build system auto-detects the upstream frontend package manager:
 
 If Fast Build fails **after the Weekly Leftovers compatibility check has passed**, the guard automatically retries with Mealie's official full Docker build. The running Mealie container stays online during both build attempts.
 
-A release is blocked only when patch compatibility/application fails, or when candidate preparation still fails after the Full Build fallback.
+Patch compatibility, application, or candidate build failures block activation.
 
 The official backend, Python environment, OS packages, healthcheck and entrypoint are retained when the fast overlay succeeds.
 
@@ -128,6 +128,8 @@ chmod +x scripts/upgrade.sh
 sudo ./scripts/upgrade.sh
 ```
 
+The commands above configure the bundled Guard. For an existing managed Mealie installation, verify the installed Guard and use the separately reviewed upgrade procedure whose approval and rollback steps match that installation.
+
 Then test:
 
 ```bash
@@ -141,43 +143,24 @@ sudo mealie-update-guard status
 
 ## Compatibility
 
-The current development branch supports:
+Rester7 v1.3.2 supports:
 
 - Mealie v3.23.1 (Yarn)
 - Mealie v3.24.0 (pnpm)
 - Mealie v3.29.0 (pnpm)
 - Mealie v3.30.0 (pnpm)
+- Mealie v3.31.0 (pnpm)
+- Mealie v3.32.0 (pnpm)
 
-The latest released version, v1.2.0, supports
-Mealie versions up to v3.29.0.
+### Mealie v3.32.0
 
-### Mealie v3.30.0
+Rester7 preserves the saved order of meals while filtering leftovers from shopping-list additions. The patch can be applied repeatedly without additional changes.
 
-Rester7 has been adapted to the new weekly meal-plan
-structure and date handling.
-
-Changes include:
-
-- Updated planner imports and shopping-list filtering.
-- Support for the new endDate API field.
-- Leftovers remain individual day entries.
-- Whole-week entries are excluded as leftover source days.
-- Earlier patch implementations remain available.
-
-GitHub Actions validates patch application and compiles
-the frontend against all four supported versions.
+The validation workflow checks patch application, translations, and frontend compilation across the six listed releases.
 
 ### Deployment warning
 
-Source compatibility and frontend compilation have passed.
-
-Manual functional testing in a running Mealie instance
-is still required before production deployment.
-
-The bundled upgrade.sh has not been validated against
-the existing production-specific Rester7 Update Guard.
-Do not run it on production without reviewing the
-installed configuration and patch revision.
+The candidate was tested on a fresh PostgreSQL 17 installation and on an isolated copy upgraded from Mealie v3.31.0. Production deployment requires a separately approved upgrade plan, a verified backup and a verified installed Guard revision.
 
 The patcher remains fail-closed if upstream source
 anchors change.

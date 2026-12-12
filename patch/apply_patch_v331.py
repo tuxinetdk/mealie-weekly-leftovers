@@ -353,10 +353,20 @@ function mealDescription(mealplan: PlanEntryOut) {
 
 
 def patch_mealplan_layout(text: str) -> str:
+    # v3.32 groups adjacent entries in saved order and imports getScaledRecipes
+    # explicitly. Keep that implementation and change only the shopping input.
+    imports = (
+        'import type { PlanEntryType } from "~/lib/api/types/meal-plan";',
+        'import { getScaledRecipes } from "~/composables/use-group-mealplan";',
+    )
+    anchors = [anchor for anchor in imports if anchor in text.splitlines()]
+    if len(anchors) != 1:
+        fail(f"layout leftover import: expected one supported import, found {len(anchors)}")
+    anchor = anchors[0]
     text = replace_once(
         text,
-        'import type { PlanEntryType } from "~/lib/api/types/meal-plan";',
-        'import type { PlanEntryType } from "~/lib/api/types/meal-plan";\nimport { isMealplanLeftover } from "~/composables/use-mealplan-leftovers";',
+        anchor,
+        anchor + '\nimport { isMealplanLeftover } from "~/composables/use-mealplan-leftovers";',
         "layout leftover import",
     )
 
@@ -846,12 +856,18 @@ def patch_translations(root: Path, apply: bool) -> list[str]:
     return changed
 
 
-def format_v331(rel: Path, text: str) -> str:
+def format_v331(rel: Path, text: str, *, reverse: bool = False) -> str:
     rules_path = PROJECT_ROOT / "patch" / "format_v331.json"
     rules = json.loads(rules_path.read_text(encoding="utf-8"))
 
-    for old, new in rules.get(rel.as_posix(), []):
-        if text.count(old) != 1:
+    replacements = rules.get(rel.as_posix(), [])
+    if reverse:
+        replacements = [(new, old) for old, new in reversed(replacements)]
+    for old, new in replacements:
+        count = text.count(old)
+        if reverse and count == 0:
+            continue
+        if count != 1:
             fail(f"Formatteringsanker mangler eller er tvetydigt: {rel}")
         text = text.replace(old, new, 1)
 
@@ -870,13 +886,15 @@ def run(root: Path, apply: bool) -> None:
 
     for rel in transforms:
         if not (root / rel).exists():
-            fail(f"Missing expected Mealie v3.25 source file: {rel}")
+            fail(f"Missing expected Mealie planner source file: {rel}")
 
     changes: list[str] = []
     for rel, transform in transforms.items():
         path = root / rel
         before = path.read_text(encoding="utf-8")
-        after = format_v331(rel, transform(before))
+        # Feed canonical patch fragments back into the anchor checks on repeat
+        # runs, then restore exactly the same formatted output.
+        after = format_v331(rel, transform(format_v331(rel, before, reverse=True)))
         if after != before:
             changes.append(str(rel))
             if apply:
@@ -901,7 +919,7 @@ def run(root: Path, apply: bool) -> None:
         print("Patch is already applied; no changes required.")
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Patch Mealie v3.25 Meal Planner with Weekly Leftovers support.")
+    parser = argparse.ArgumentParser(description="Patch the Mealie Meal Planner with Weekly Leftovers support.")
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     parser.add_argument("--locales", type=Path, default=DEFAULT_LOCALES_DIR)

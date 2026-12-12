@@ -2,6 +2,7 @@
 
 ARG FRONTEND_DEPS_IMAGE
 ARG BASE_IMAGE
+ARG FRONTEND_ARTIFACT_IMAGE=frontend-builder
 FROM ${FRONTEND_DEPS_IMAGE} AS frontend-builder
 
 WORKDIR /frontend
@@ -20,12 +21,14 @@ RUN case "$PACKAGE_MANAGER" in \
       *) echo "Unsupported frontend package manager: $PACKAGE_MANAGER" >&2; exit 64 ;; \
     esac
 
+FROM ${FRONTEND_ARTIFACT_IMAGE} AS frontend-artifact
+
 FROM ${BASE_IMAGE} AS production
 
 ARG COMMIT
 ENV GIT_COMMIT_HASH=${COMMIT}
 
-COPY --from=frontend-builder /frontend/dist /tmp/mealie-weekly-leftovers-frontend
+COPY --from=frontend-artifact /frontend/dist /tmp/mealie-weekly-leftovers-frontend
 
 RUN python3 - <<'PY'
 from pathlib import Path

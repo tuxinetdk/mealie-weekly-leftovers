@@ -151,12 +151,13 @@ Rester7 v1.3.2 supports:
 - Mealie v3.30.0 (pnpm)
 - Mealie v3.31.0 (pnpm)
 - Mealie v3.32.0 (pnpm)
+- Mealie v3.33.0 (pnpm), tested using the published Rester7 v1.3.2 archive
 
 ### Mealie v3.32.0
 
 Rester7 preserves the saved order of meals while filtering leftovers from shopping-list additions. The patch can be applied repeatedly without additional changes.
 
-The validation workflow checks patch application, translations, and frontend compilation across the six listed releases.
+The validation workflow checks patch application, translations, and frontend compilation across the seven listed releases.
 
 ### Deployment warning
 

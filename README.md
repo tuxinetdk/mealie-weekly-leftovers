@@ -157,7 +157,7 @@ Rester7 v1.3.2 supports:
 
 Rester7 preserves the saved order of meals while filtering leftovers from shopping-list additions. The patch can be applied repeatedly without additional changes.
 
-The validation workflow checks patch application, translations, and frontend compilation across the six listed releases.
+The validation workflow checks patch application, translations, and frontend compilation across the seven listed releases.
 
 ### Deployment warning
 

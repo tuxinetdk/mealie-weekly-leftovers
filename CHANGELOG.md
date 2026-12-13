@@ -1,5 +1,11 @@
 # Changelog
 
+## Published v1.3.2 compatibility follow-up
+
+- Validate the unchanged Rester7 v1.3.2 archive on Mealie v3.33.0 with PostgreSQL 17 and keep v3.33.0 in CI.
+- Record the Guard deployment, rollback, persistence and verification procedure in the release documentation.
+- Allow publication from an exact, reviewed main source tree after squash merge. Keep previously published tags and assets immutable.
+
 ## 1.3.2 - Rester7 / Mealie v3.32.0
 
 - Support Mealie v3.32.0's ordered day sections and keep leftovers out of day and week shopping-list additions.

@@ -8,7 +8,7 @@
 - Before release review, test clean boot, upgrade and rollback on isolated PostgreSQL and Mealie data. Back up PostgreSQL and `/app/data`, verify the dump and checksums, and prove that both can be restored. Keep pre-upgrade images available.
 - Production is `192.168.2.124`. Do not log in, alter production, enable automatic updates, push, tag or publish without explicit authorization for the separate operation. Production activation requires manual approval, verified Guard and release hashes, a verified backup and a tested rollback. Never use a production webhook in tests.
 - Continue transactional Guard work in `../update-guard-transactional` and keep its executable changes and archive separate from the frozen Rester7 v1.3.2 package. Use the Guard's read-only revision check from an already authorized production console.
-- The exact production Guard and installed release helper match `../Mealie-Rester7-v1.3.0-combined-RC2/`. Follow the production migration section in `../MEALIE_ENVIRONMENT.md`. Install Guard separately under manual approval, and use the separate approved procedure for any Mealie upgrade.
+- Verify the installed Guard revision using the deployment record in the local environment documentation. Install Guard separately under manual approval, and use the approved procedure for any Mealie upgrade.
 
 ## Required production and Git sign-off
 
@@ -16,4 +16,6 @@
 - Under the existing release approval, commit and push the approved production fixes, release documentation, compatibility matrix and relevant regression evidence. Record the deployed versions, source revisions, release archive SHA256 values and running Docker image IDs. Review the staged diff and artifacts for secrets and production data before pushing.
 - Verify the remote commits, release assets and clean worktrees against the installed production revisions before closing the update. Published tags and archives are immutable. Subsequent code changes require a new release version.
 - Use `PRODUCTION VERIFIED – GIT SYNCHRONIZED` only after both production and GitHub verification pass. Keep the release open while either verification is pending.
-- Validate the direct v3.31.0 to v3.33.0 upgrade and keep the published v1.3.2 package pinned to its original SHA256. The v3.33.0 matrix change is local pending separate approval. See the latest review in `../MEALIE_ENVIRONMENT.md`.
+- Validate the direct v3.31.0 to v3.33.0 upgrade and keep the published v1.3.2 package pinned to its original SHA256. Keep v3.33.0 in the compatibility matrix. See the latest review in `../MEALIE_ENVIRONMENT.md`.
+
+- Apply the [permanent release checklist](docs/RELEASE-PROCEDURE.md), including ordinary Compose recreation, Docker daemon restart, image drift and post-production Git verification.
